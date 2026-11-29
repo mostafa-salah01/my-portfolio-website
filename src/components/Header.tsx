@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Menu, X, Globe, MessageCircle, ArrowRight, LayoutGrid, Phone } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Menu, X, Globe, MessageCircle, ArrowRight, LayoutGrid, Phone, ChevronDown, Truck } from 'lucide-react';
 import { TEAM_CONTACTS } from '../data/projects';
 
 interface HeaderProps {
@@ -11,11 +11,24 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ lang, onToggleLang, activeTab, onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const isAr = lang === 'ar';
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setServicesDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   const handleNavClick = (tab: string, anchor?: string) => {
     setMobileMenuOpen(false);
+    setServicesDropdownOpen(false);
     onNavigate(tab, anchor);
   };
 
@@ -86,19 +99,63 @@ export const Header: React.FC<HeaderProps> = ({ lang, onToggleLang, activeTab, o
             {isAr ? 'مواصفات المتجر' : 'Store Architecture'}
           </button>
 
-          {/* Highlighted Link to Dedicated Other Services Page */}
-          <button
-            onClick={() => handleNavClick('other-services')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-sm font-bold transition-all hover:scale-105 cursor-pointer shadow-sm ${
-              activeTab === 'other-services'
-                ? 'bg-gradient-to-r from-[#DC2626] to-[#D97706] text-white border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.3)]'
-                : 'bg-slate-900/90 hover:bg-slate-800 border-amber-500/35 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.15)]'
-            }`}
-          >
-            <LayoutGrid className="w-4 h-4 text-amber-400" />
-            <span>{isAr ? 'الخدمات والأنظمة الأخرى' : 'Other Systems & Services'}</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_6px_rgba(244,63,94,0.8)]"></span>
-          </button>
+          {/* Dropdown Menu: Other Systems & Services */}
+          <div className="relative" ref={dropdownRef}>
+            <button
+              type="button"
+              onClick={() => setServicesDropdownOpen((prev) => !prev)}
+              aria-expanded={servicesDropdownOpen}
+              aria-haspopup="menu"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-sm font-bold transition-all hover:scale-105 cursor-pointer shadow-sm ${
+                activeTab === 'other-services' || activeTab === 'shipping-system'
+                  ? 'bg-gradient-to-r from-[#DC2626] to-[#D97706] text-white border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.3)]'
+                  : 'bg-slate-900/90 hover:bg-slate-800 border-amber-500/35 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.15)]'
+              }`}
+            >
+              <LayoutGrid className="w-4 h-4 text-amber-400" />
+              <span>{isAr ? 'الخدمات والأنظمة الأخرى' : 'Other Systems & Services'}</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  servicesDropdownOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {servicesDropdownOpen && (
+              <div
+                role="menu"
+                className="absolute top-full mt-2 end-0 w-64 rounded-2xl bg-[#0B0F19] border border-amber-500/30 shadow-[0_18px_40px_rgba(0,0,0,0.85)] p-2 space-y-1 backdrop-blur-2xl z-50"
+              >
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleNavClick('shipping-system')}
+                  className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold text-start transition-colors cursor-pointer ${
+                    activeTab === 'shipping-system'
+                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                      : 'text-slate-200 hover:bg-slate-900 hover:text-amber-300'
+                  }`}
+                >
+                  <Truck className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>{isAr ? 'نظام إدارة الشحن' : 'Shipping Management System'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleNavClick('other-services')}
+                  className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-start transition-colors cursor-pointer ${
+                    activeTab === 'other-services'
+                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                      : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                  }`}
+                >
+                  <LayoutGrid className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>{isAr ? 'جميع الخدمات والأنظمة الأخرى' : 'All Other Systems & Services'}</span>
+                </button>
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Action Buttons - Fully Optimized for Mobile Viewports */}
@@ -143,16 +200,33 @@ export const Header: React.FC<HeaderProps> = ({ lang, onToggleLang, activeTab, o
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-b border-amber-500/20 bg-[#0B0F19]/98 px-5 py-4 space-y-3 backdrop-blur-2xl shadow-2xl animate-in fade-in duration-200">
-          <button
-            onClick={() => handleNavClick('other-services')}
-            className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-amber-500/30 text-amber-300 font-bold cursor-pointer text-start"
-          >
-            <span className="flex items-center gap-2">
-              <LayoutGrid className="w-5 h-5 text-amber-400" />
-              <span>{isAr ? 'الخدمات والأنظمة الأخرى' : 'Other Systems & Services'}</span>
-            </span>
-            <ArrowRight className="w-4 h-4 text-amber-400 rtl:rotate-180" />
-          </button>
+          <div className="space-y-2 rounded-xl bg-slate-900/80 border border-amber-500/30 p-2.5">
+            <button
+              onClick={() => handleNavClick('other-services')}
+              className="w-full flex items-center justify-between p-1.5 rounded-lg text-amber-300 font-bold cursor-pointer text-start hover:bg-slate-800/70 transition-colors"
+            >
+              <span className="flex items-center gap-2">
+                <LayoutGrid className="w-5 h-5 text-amber-400" />
+                <span>{isAr ? 'الخدمات والأنظمة الأخرى' : 'Other Systems & Services'}</span>
+              </span>
+              <ArrowRight className="w-4 h-4 text-amber-400 rtl:rotate-180" />
+            </button>
+
+            <button
+              onClick={() => handleNavClick('shipping-system')}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-bold cursor-pointer text-start transition-colors ${
+                activeTab === 'shipping-system'
+                  ? 'bg-gradient-to-r from-[#DC2626] to-[#D97706] text-white'
+                  : 'bg-slate-950/70 text-slate-200 hover:text-amber-300 border border-amber-500/20'
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                <Truck className="w-4 h-4 text-amber-400" />
+                <span>{isAr ? 'نظام إدارة الشحن' : 'Shipping Management System'}</span>
+              </span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
+          </div>
 
           <button
             onClick={() => handleNavClick('home')}

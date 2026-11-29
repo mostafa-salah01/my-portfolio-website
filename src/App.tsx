@@ -7,6 +7,7 @@ import { HomeView } from './views/HomeView';
 import { OtherServicesView } from './views/OtherServicesView';
 import { ServiceDetailView } from './views/ServiceDetailView';
 import { StaticPagesView } from './views/StaticPagesView';
+import { ShippingSystemView } from './views/ShippingSystemView';
 import { ProjectItem } from './data/projects';
 import { CelebrationMouseCanvas } from './components/CelebrationMouseCanvas';
 
@@ -23,9 +24,11 @@ export const App: React.FC = () => {
 
   // Track active navigation tab based on URL hash or default to 'home'
   const getTabFromHash = (): string => {
+    const pathname = window.location.pathname.replace(/\/+$/, '');
     const hash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+    if (!hash && pathname === '/shipping-system') return 'shipping-system';
     if (!hash) return 'home';
-    if (['other-services', 'services', 'ecommerce-store', 'corporate-website', 'whatsapp-ai-employee', 'smart-shipping-system', 'mobile-retail-apps', 'n8n-automation', 'omnichannel-ai-agent', 'backend-api-architecture', 'partner-program', 'privacy', 'terms'].includes(hash)) {
+    if (['other-services', 'services', 'shipping-system', 'ecommerce-store', 'corporate-website', 'whatsapp-ai-employee', 'smart-shipping-system', 'mobile-retail-apps', 'n8n-automation', 'omnichannel-ai-agent', 'backend-api-architecture', 'partner-program', 'privacy', 'terms'].includes(hash)) {
       return hash;
     }
     // If it's an anchor on the Home page
@@ -49,7 +52,7 @@ export const App: React.FC = () => {
     }
   }, [lang]);
 
-  // Listen to hashchange events for browser back/forward navigation
+  // Listen to hashchange and popstate events for browser back/forward navigation
   useEffect(() => {
     const handleHashChange = () => {
       const newTab = getTabFromHash();
@@ -68,7 +71,11 @@ export const App: React.FC = () => {
     };
 
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handleHashChange);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('popstate', handleHashChange);
+    };
   }, []);
 
   const toggleLanguage = () => {
@@ -77,6 +84,9 @@ export const App: React.FC = () => {
 
   const handleNavigate = (tab: string, anchor?: string) => {
     setActiveTab(tab);
+    if (window.location.pathname === '/shipping-system' && tab !== 'shipping-system') {
+      window.history.replaceState(null, '', '/');
+    }
     if (anchor) {
       if (activeTab !== 'home' && tab === 'home') {
         window.location.hash = `#${anchor}`;
@@ -112,6 +122,15 @@ export const App: React.FC = () => {
           lang={lang}
           onNavigate={handleNavigate}
           onSelectProject={(project) => setSelectedProject(project)}
+        />
+      );
+    }
+
+    if (activeTab === 'shipping-system') {
+      return (
+        <ShippingSystemView
+          lang={lang}
+          onNavigate={handleNavigate}
         />
       );
     }
