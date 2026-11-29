@@ -130,6 +130,28 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
               </li>
               <li>
                 <a
+                  href="https://kuwait-delivery-website.codix.uk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-amber-300 transition-colors flex items-center gap-1.5"
+                >
+                  <span>{isAr ? 'الشركة الكويتية للتوصيل' : 'Kuwait Delivery Company'}</span>
+                  <ExternalLink className="w-3 h-3 text-amber-400" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://jodimini-demo.codix.uk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-amber-300 transition-colors flex items-center gap-1.5"
+                >
+                  <span>{isAr ? 'متجر جودي ميني (JodiMini)' : 'JodiMini Kids Store'}</span>
+                  <ExternalLink className="w-3 h-3 text-amber-400" />
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://voltedge-store.salah-logistics.uk/"
                   target="_blank"
                   rel="noopener noreferrer"

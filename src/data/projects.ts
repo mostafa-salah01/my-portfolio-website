@@ -253,6 +253,64 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     badge: 'ورشة معمارية'
   },
   {
+    id: 'kuwait-delivery',
+    titleEn: 'Kuwait Delivery Company — Delivery & Logistics Solutions in Egypt',
+    titleAr: 'الشركة الكويتية للتوصيل — حلول التوصيل واللوجستيات في مصر',
+    taglineEn: 'Official corporate logistics platform with Kuwaiti investment operating in Egypt: managed rider fleets, shipment tracking & partnership workflows',
+    taglineAr: 'الموقع الرسمي للشركة الكويتية للتوصيل في مصر: توريد وإدارة فرق المناديب، تتبع الشحنات، وحلول الشحن واللوجستيات للمنصات والتجار',
+    image: '/assets/images/kuwait_delivery_showcase.jpg',
+    category: 'web-development',
+    categoryLabelEn: 'Logistics Corporate Web',
+    categoryLabelAr: 'موقع لوجستي رسمي',
+    metricsEn: 'Live Client Platform · Bilingual AR/EN',
+    metricsAr: 'سابقة أعمال حية · تتبع شحنات ولغتان',
+    tech: ['Corporate Logistics Web', 'Bilingual AR/EN', 'Shipment Tracking', 'Rider Recruitment Flow', 'Partnership Portal'],
+    featuresEn: [
+      'Official corporate platform for Kuwait Delivery Company (Kuwaiti-backed logistics in Egypt)',
+      'Integrated shipment tracking strip, partnership request flows, and dedicated rider application portal',
+      'Full bilingual Arabic and English experience with RTL/LTR parity and custom animated UI',
+      'Built for rapid mobile loading and seamless B2B merchant and platform onboarding'
+    ],
+    featuresAr: [
+      'الموقع الرسمي للشركة الكويتية للتوصيل واللوجستيات باستثمار كويتي وجاهزية تشغيلية في مصر',
+      'شريط تتبع فوري للشحنات، بوابة طلبات تعاون للمنصات والتجار، وبوابة تقديم وانضمام للمناديب',
+      'دعم كامل للغتين العربية والإنجليزية بتصميم تفاعلي عصري وسرعة تصفح عالية على الموبايل',
+      'هيكلية احترافية تعكس الانضباط المؤسسي وتسهّل تواصل الشركات مع فريق التشغيل'
+    ],
+    liveUrl: 'https://kuwait-delivery-website.codix.uk/',
+    whatsappMsg: 'مرحباً فريق WebStack، شاهدت موقع الشركة الكويتية للتوصيل https://kuwait-delivery-website.codix.uk/ وأرغب في تنفيذ موقع احترافي لشركتي',
+    badge: 'موقع لوجستي حي'
+  },
+  {
+    id: 'jodimini-kids',
+    titleEn: 'JodiMini — Saudi Kids Fashion & Custom Embroidery Store',
+    titleAr: 'متجر جودي ميني (JodiMini) — متجر ملابس أطفال سعودي',
+    taglineEn: 'Interactive Saudi kids & baby fashion e-commerce store featuring custom name embroidery, smart cart drawer & installable PWA experience',
+    taglineAr: 'متجر إلكتروني سعودي تفاعلي لملابس الأطفال والرضع مع ميزة تطريز الاسم المخصصة، سلة مشتريات ذكية، وتجربة تطبيق ويب PWA',
+    image: '/assets/images/jodimini_kids_showcase.jpg',
+    category: 'ecommerce-demos',
+    categoryLabelEn: 'Saudi Kids E-Commerce',
+    categoryLabelAr: 'متجر ملابس أطفال',
+    metricsEn: 'Live Saudi Store · Custom Embroidery',
+    metricsAr: 'متجر حي تفاعلي · تطريز اسم وسلة ذكية',
+    tech: ['Kids Fashion Store', 'Custom Name Embroidery', 'Smart Cart Drawer', 'PWA Installable Web', 'Saudi Market UX'],
+    featuresEn: [
+      'Interactive Saudi kids & baby clothing storefront crafted with playful luxury aesthetic',
+      'Custom name embroidery personalization feature integrated directly into the product shopping flow',
+      'Fast smart shopping cart drawer optimized for mobile conversions and quick checkout',
+      'Progressive Web App (PWA) readiness with app-like mobile performance and offline shell'
+    ],
+    featuresAr: [
+      'متجر إلكتروني سعودي تفاعلي لملابس الأطفال والرضع والفساتين بلمسة بصرية دافئة وجذابة',
+      'ميزة تخصيص وتطريز الاسم على الملابس مدمجة بسلاسة داخل تجربة اختيار المنتج والشراء',
+      'سلة مشتريات ذكية وتجربة تسوق فائقة السرعة ومصممة خصيصاً للهواتف الذكية',
+      'دعم تقنية تطبيقات الويب التقدمية (PWA) لتجربة مشابهة لتطبيقات الموبايل'
+    ],
+    liveUrl: 'https://jodimini-demo.codix.uk/',
+    whatsappMsg: 'مرحباً فريق WebStack، شاهدت متجر ملابس الأطفال جودي ميني (JodiMini) https://jodimini-demo.codix.uk/ وأرغب في تنفيذ متجر مماثل لنشاطي',
+    badge: 'متجر أطفال حي'
+  },
+  {
     id: 'remix-voltedge-perfumes',
     titleEn: 'Remix VoltEdge Perfumes — Luxury Royal Fragrances & Oud Live Store Demo',
     titleAr: 'متجر العطور الملكية والبخور الفاخر ريمكس (Remix VoltEdge Perfumes) - نموذج حي',
@@ -1054,7 +1112,7 @@ export const HOW_IT_WORKS_STEPS = [
 
 // 1. Live production client projects (المواقع والمتاجر الحية المنفذة لعملائنا)
 export const CLIENT_PROJECTS: ProjectItem[] = PORTFOLIO_PROJECTS.filter((p) =>
-  ['larose-store', 'alkemma-decor', 'alayyash-contracting', 'egypt-builders', 'clean-almithalia', 'nabd-clinic', 'elsharkawy-farm', 'handasiya-aluminum'].includes(p.id)
+  ['larose-store', 'kuwait-delivery', 'jodimini-kids', 'alkemma-decor', 'alayyash-contracting', 'egypt-builders', 'clean-almithalia', 'nabd-clinic', 'elsharkawy-farm', 'handasiya-aluminum'].includes(p.id)
 );
 
 // 2. Interactive turnkey demo stores (المتاجر الاستعراضية الجاهزة للمعاينة)
