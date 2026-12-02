@@ -1112,84 +1112,69 @@ export const HomeView: React.FC<HomeViewProps> = ({ lang, onSelectProject, onNav
           </div>
 
           {/* Official Social & Video Walkthrough Channels */}
-          <div className="mt-8 pt-7 border-t border-amber-500/20 max-w-5xl mx-auto">
-            <div className="text-xs sm:text-sm font-bold text-amber-300 mb-4 flex items-center justify-center gap-2">
+          <div className="mt-8 pt-7 border-t border-amber-500/20 max-w-3xl mx-auto text-center">
+            <div className="text-xs sm:text-sm font-bold text-slate-300 mb-5 flex items-center justify-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400" />
               <span>
                 {isAr
-                  ? 'قنواتنا الرسمية للتواصل ومتابعة الشروحات والأعمال'
-                  : 'Official Channels for Communication, Video Guides & Showcase'}
+                  ? 'تواصل معنا وتابع شروحات السيستم وأعمالنا على منصاتنا الرسمية'
+                  : 'Connect & Watch System Walkthroughs on Our Official Channels'}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-start">
-              {/* YouTube Channel */}
+            <div className="flex flex-wrap items-center justify-center gap-7 sm:gap-10">
               <a
                 href={SOCIAL_CHANNELS.youtube.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 rounded-2xl bg-slate-900/85 border border-red-500/30 hover:border-red-400/70 transition-all flex items-start gap-3 group hover:-translate-y-0.5 shadow-sm"
+                title={isAr ? SOCIAL_CHANNELS.youtube.descAr : SOCIAL_CHANNELS.youtube.descEn}
+                className="group flex flex-col items-center gap-2"
               >
-                <div className="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/35 text-red-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <YoutubeIcon className="w-5 h-5" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-white group-hover:text-red-300 transition-colors">
-                      {isAr ? SOCIAL_CHANNELS.youtube.nameAr : SOCIAL_CHANNELS.youtube.nameEn}
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  </div>
-                  <p className="text-[11px] text-slate-300 leading-relaxed mt-1">
-                    {isAr ? SOCIAL_CHANNELS.youtube.descAr : SOCIAL_CHANNELS.youtube.descEn}
-                  </p>
-                </div>
+                <span className="w-14 h-14 rounded-2xl bg-[#131824] border border-red-500/35 text-[#FF3B3B] group-hover:text-white group-hover:bg-gradient-to-br group-hover:from-[#FF0000] group-hover:to-[#B91C1C] group-hover:border-red-400 shadow-[0_8px_24px_rgba(0,0,0,0.45)] group-hover:shadow-[0_12px_28px_rgba(239,68,68,0.45)] flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1.5 group-hover:scale-105">
+                  <YoutubeIcon className="w-6 h-6" />
+                </span>
+                <span className="text-xs font-bold text-white group-hover:text-red-300 transition-colors">
+                  {isAr ? 'يوتيوب' : 'YouTube'}
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  {isAr ? 'شروحات السيستم والمنصات' : 'System Walkthroughs'}
+                </span>
               </a>
 
-              {/* Facebook Official Page */}
-              <a
-                href={SOCIAL_CHANNELS.facebook.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-4 rounded-2xl bg-slate-900/85 border border-blue-500/30 hover:border-blue-400/70 transition-all flex items-start gap-3 group hover:-translate-y-0.5 shadow-sm"
-              >
-                <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/35 text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <FacebookIcon className="w-5 h-5" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-white group-hover:text-blue-300 transition-colors">
-                      {isAr ? SOCIAL_CHANNELS.facebook.nameAr : SOCIAL_CHANNELS.facebook.nameEn}
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  </div>
-                  <p className="text-[11px] text-slate-300 leading-relaxed mt-1">
-                    {isAr ? SOCIAL_CHANNELS.facebook.descAr : SOCIAL_CHANNELS.facebook.descEn}
-                  </p>
-                </div>
-              </a>
-
-              {/* Instagram Official Page */}
               <a
                 href={SOCIAL_CHANNELS.instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-4 rounded-2xl bg-slate-900/85 border border-pink-500/30 hover:border-pink-400/70 transition-all flex items-start gap-3 group hover:-translate-y-0.5 shadow-sm"
+                title={isAr ? SOCIAL_CHANNELS.instagram.descAr : SOCIAL_CHANNELS.instagram.descEn}
+                className="group flex flex-col items-center gap-2"
               >
-                <div className="w-10 h-10 rounded-xl bg-pink-600/20 border border-pink-500/35 text-pink-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                  <InstagramIcon className="w-5 h-5" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-sm text-white group-hover:text-pink-300 transition-colors">
-                      {isAr ? SOCIAL_CHANNELS.instagram.nameAr : SOCIAL_CHANNELS.instagram.nameEn}
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  </div>
-                  <p className="text-[11px] text-slate-300 leading-relaxed mt-1">
-                    {isAr ? SOCIAL_CHANNELS.instagram.descAr : SOCIAL_CHANNELS.instagram.descEn}
-                  </p>
-                </div>
+                <span className="w-14 h-14 rounded-2xl bg-[#131824] border border-pink-500/35 text-[#F472B6] group-hover:text-white group-hover:bg-gradient-to-tr group-hover:from-[#F58529] group-hover:via-[#DD2A7B] group-hover:to-[#8134AF] group-hover:border-pink-400 shadow-[0_8px_24px_rgba(0,0,0,0.45)] group-hover:shadow-[0_12px_28px_rgba(221,42,123,0.45)] flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1.5 group-hover:scale-105">
+                  <InstagramIcon className="w-6 h-6" />
+                </span>
+                <span className="text-xs font-bold text-white group-hover:text-pink-300 transition-colors">
+                  {isAr ? 'إنستجرام' : 'Instagram'}
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  {isAr ? 'الموقع والمتاجر والأعمال' : 'Stores & Portfolio'}
+                </span>
+              </a>
+
+              <a
+                href={SOCIAL_CHANNELS.facebook.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={isAr ? SOCIAL_CHANNELS.facebook.descAr : SOCIAL_CHANNELS.facebook.descEn}
+                className="group flex flex-col items-center gap-2"
+              >
+                <span className="w-14 h-14 rounded-2xl bg-[#131824] border border-blue-500/35 text-[#3B82F6] group-hover:text-white group-hover:bg-gradient-to-br group-hover:from-[#1877F2] group-hover:to-[#1D4ED8] group-hover:border-blue-400 shadow-[0_8px_24px_rgba(0,0,0,0.45)] group-hover:shadow-[0_12px_28px_rgba(24,119,242,0.45)] flex items-center justify-center transition-all duration-300 group-hover:-translate-y-1.5 group-hover:scale-105">
+                  <FacebookIcon className="w-6 h-6" />
+                </span>
+                <span className="text-xs font-bold text-white group-hover:text-blue-300 transition-colors">
+                  {isAr ? 'فيسبوك' : 'Facebook'}
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  {isAr ? 'الصفحة الرسمية والتواصل' : 'Official Updates'}
+                </span>
               </a>
             </div>
           </div>
