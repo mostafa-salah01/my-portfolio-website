@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Menu, X, Globe, MessageCircle, ArrowRight, LayoutGrid, Phone, ChevronDown, Truck } from 'lucide-react';
-import { TEAM_CONTACTS } from '../data/projects';
+import { TEAM_CONTACTS, SOCIAL_CHANNELS } from '../data/projects';
+import { YoutubeIcon, FacebookIcon, InstagramIcon } from './SocialIcons';
 
 interface HeaderProps {
   lang: 'ar' | 'en';
@@ -315,14 +316,35 @@ export const Header: React.FC<HeaderProps> = ({ lang, onToggleLang, activeTab, o
               </a>
             </div>
 
-            <div className="pt-2 flex items-center justify-between border-t border-slate-800/60">
+            <div className="pt-2.5 flex flex-wrap items-center gap-2 border-t border-slate-800/60">
               <a
-                href="https://www.facebook.com/profile.php?id=61595189300053&locale=ar_AR"
+                href={SOCIAL_CHANNELS.youtube.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-blue-400 flex items-center gap-1"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-600/15 border border-red-500/30 text-xs font-semibold text-red-300 hover:text-white"
               >
-                <span>{isAr ? 'صفحة الفيسبوك الرسمية' : 'Official Facebook Page'}</span>
+                <YoutubeIcon className="w-3.5 h-3.5 text-red-400" />
+                <span>{isAr ? 'يوتيوب الشروحات' : 'YouTube'}</span>
+              </a>
+
+              <a
+                href={SOCIAL_CHANNELS.facebook.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-600/15 border border-blue-500/30 text-xs font-semibold text-blue-300 hover:text-white"
+              >
+                <FacebookIcon className="w-3.5 h-3.5 text-blue-400" />
+                <span>{isAr ? 'فيسبوك' : 'Facebook'}</span>
+              </a>
+
+              <a
+                href={SOCIAL_CHANNELS.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-pink-600/15 border border-pink-500/30 text-xs font-semibold text-pink-300 hover:text-white"
+              >
+                <InstagramIcon className="w-3.5 h-3.5 text-pink-400" />
+                <span>{isAr ? 'إنستجرام' : 'Instagram'}</span>
               </a>
             </div>
           </div>

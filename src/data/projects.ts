@@ -1189,3 +1189,35 @@ export const TEAM_CONTACTS = {
     telUrl: 'tel:+201555668194'
   }
 };
+
+// 6. Official Social Media & Tutorial Channels for Contact
+export const SOCIAL_CHANNELS = {
+  youtube: {
+    id: 'youtube',
+    url: 'https://www.youtube.com/@WebStack_uk',
+    nameAr: 'قناة يوتيوب الرسمية',
+    nameEn: 'Official YouTube Channel',
+    handle: '@WebStack_uk',
+    descAr: 'شروحات تفصيلية لنظام إدارة الشحن والمنصات والأنظمة البرمجية الخاصة بنا.',
+    descEn: 'Video walkthroughs & tutorials for the Shipping System and our upcoming platforms.'
+  },
+  facebook: {
+    id: 'facebook',
+    url: 'https://www.facebook.com/profile.php?id=61595189300053&locale=ar_AR',
+    nameAr: 'صفحة الفيسبوك الرسمية',
+    nameEn: 'Official Facebook Page',
+    handle: 'WebStack Official',
+    descAr: 'نستعرض فيها الموقع، آخر التحديثات، ونتواصل معكم مباشرة عبر الرسائل.',
+    descEn: 'Showcasing our website, updates, and direct messaging with our team.'
+  },
+  instagram: {
+    id: 'instagram',
+    url: 'https://www.instagram.com/webstack12/?hl=ar',
+    nameAr: 'صفحة الإنستجرام الرسمية',
+    nameEn: 'Official Instagram Page',
+    handle: '@webstack12',
+    descAr: 'نعرض فيها الموقع، المتاجر الإلكترونية، وكافة سابقة أعمالنا ومشاريعنا.',
+    descEn: 'Showcasing our websites, e-commerce stores, and complete client portfolio.'
+  }
+} as const;
+

@@ -6,7 +6,8 @@ import {
   Bot, Clock, Sparkles, FileSpreadsheet, QrCode, ClipboardCheck, Layers,
   Briefcase, Headphones, CreditCard, Lock
 } from 'lucide-react';
-import { TEAM_CONTACTS } from '../data/projects';
+import { TEAM_CONTACTS, SOCIAL_CHANNELS } from '../data/projects';
+import { YoutubeIcon, FacebookIcon, InstagramIcon } from '../components/SocialIcons';
 import {
   AmbientBackgroundGlow,
   AlternatingCardReveal,
@@ -1086,6 +1087,39 @@ export const ShippingSystemView: React.FC<ShippingSystemViewProps> = ({ lang, on
               ? 'للحصول على نسخة مخصصة لشركتك، تواصل مع فريق الدعم من خلال الموقع.'
               : 'To get a customized copy for your company, contact our support team through the website.'}
           </p>
+
+          <div className="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={SOCIAL_CHANNELS.youtube.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-600/15 border border-red-500/30 hover:border-red-400/60 text-xs font-bold text-red-300 hover:text-white transition-colors"
+            >
+              <YoutubeIcon className="w-4 h-4 text-red-400" />
+              <span>{isAr ? 'شاهد شروحات سيستم الشحن على يوتيوب' : 'Watch System Walkthroughs on YouTube'}</span>
+              <ExternalLink className="w-3 h-3 opacity-80" />
+            </a>
+
+            <a
+              href={SOCIAL_CHANNELS.facebook.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600/15 border border-blue-500/30 hover:border-blue-400/60 text-xs font-bold text-blue-300 hover:text-white transition-colors"
+            >
+              <FacebookIcon className="w-3.5 h-3.5 text-blue-400" />
+              <span>{isAr ? 'فيسبوك' : 'Facebook'}</span>
+            </a>
+
+            <a
+              href={SOCIAL_CHANNELS.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pink-600/15 border border-pink-500/30 hover:border-pink-400/60 text-xs font-bold text-pink-300 hover:text-white transition-colors"
+            >
+              <InstagramIcon className="w-3.5 h-3.5 text-pink-400" />
+              <span>{isAr ? 'إنستجرام' : 'Instagram'}</span>
+            </a>
+          </div>
         </div>
       </section>
     </div>
