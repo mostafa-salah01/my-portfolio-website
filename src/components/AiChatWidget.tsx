@@ -163,9 +163,9 @@ export const AiChatWidget: React.FC<AiChatWidgetProps> = ({ lang }) => {
 
     if (lower.includes('مصطفى') || lower.includes('مبرمج') || lower.includes('عمار') || lower.includes('مبيعات') || lower.includes('ammar') || lower.includes('mostafa') || lower.includes('تواصل') || lower.includes('رقم') || lower.includes('هاتف') || lower.includes('اتصال') || lower.includes('موبايل') || lower.includes('contact') || lower.includes('phone') || lower.includes('call')) {
       if (isEn) {
-        return `Here are our official team contacts:\n\n• Sales Department (Primary Line): +20 120 579 8302 (Store orders & quotes: https://wa.me/201205798302)\n• Eng. Mostafa (Lead Software Engineer & Developer): +20 110 778 7049 (Technical architecture: https://wa.me/201107787049)\n• Eng. Ammar (Executive Management): +20 155 566 8194 (Operations & contracts: https://wa.me/201555668194)\n\nFeel free to connect directly based on your inquiry! 🚀`;
+        return `Here are our official team contacts:\n\n• Sales Department (Primary Line): +20 120 579 8302 (Store orders & quotes: https://wa.me/201205798302)\n• Eng. Mostafa (Lead Software Engineer & Developer): +20 110 778 7049 (Technical architecture: https://wa.me/201107787049)\n• Eng. Ammar (Executive Management): +20 106 005 4236 (Operations & contracts: https://wa.me/201060054236)\n\nFeel free to connect directly based on your inquiry! 🚀`;
       }
-      return `يسعدنا تواصلك مع فريق WebStack عبر القنوات الرسمية:\n\n• قسم المبيعات (الخط الأساسي): 01205798302 (+201205798302)\n  عروض الأسعار وحجز المتاجر والمشاريع: https://wa.me/201205798302\n\n• م/ مصطفى (المبرمج الرئيسي): 01107787049 (+201107787049)\n  الاستشارات البرمجية والهندسية: https://wa.me/201107787049\n\n• م/ عمار (الإدارة): 01555668194 (+201555668194)\n  التعاقدات الرسمية والاتفاقيات: https://wa.me/201555668194\n\nتفضل باختيار القناة الأنسب وسنكون في خدمتك فوراً! 🚀`;
+      return `يسعدنا تواصلك مع فريق WebStack عبر القنوات الرسمية:\n\n• قسم المبيعات (الخط الأساسي): 01205798302 (+201205798302)\n  عروض الأسعار وحجز المتاجر والمشاريع: https://wa.me/201205798302\n\n• م/ مصطفى (المبرمج الرئيسي): 01107787049 (+201107787049)\n  الاستشارات البرمجية والهندسية: https://wa.me/201107787049\n\n• م/ عمار (الإدارة): 01060054236 (+201060054236)\n  التعاقدات الرسمية والاتفاقيات: https://wa.me/201060054236\n\nتفضل باختيار القناة الأنسب وسنكون في خدمتك فوراً! 🚀`;
     }
 
     if (lower.includes('أعمال') || lower.includes('سابقة') || lower.includes('portfolio') || lower.includes('لاروز') || lower.includes('larose') || lower.includes('القمة') || lower.includes('alkemma') || lower.includes('كلين') || lower.includes('ديمو') || lower.includes('demo')) {
@@ -190,10 +190,10 @@ You can click any showcase card on our homepage to test the live platform direct
     }
 
     if (isEn) {
-      return `Welcome to WebStack! 👋 I'm Ahmed, your smart assistant.\nAt WebStack, "Every client has their own dedicated system" — custom-built with clean code:\n1. Custom E-Commerce Stores (PHP & MySQL, all payment gateways, 0% commissions).\n2. Corporate Bilingual Websites (Arabic & English, fast hosting, SSL).\n3. Natural AI Employees (WhatsApp & Telegram 24/7).\n4. Smart Shipping & Courier Logistics Platforms.\n5. Custom Mobile Apps & POS Systems.\n\nHow can I help you today? You can contact Sales (+201205798302), Eng. Mostafa (Lead Dev: +201107787049), or Eng. Ammar (Mgmt: +201555668194)! 🚀`;
+      return `Welcome to WebStack! 👋 I'm Ahmed, your smart assistant.\nAt WebStack, "Every client has their own dedicated system" — custom-built with clean code:\n1. Custom E-Commerce Stores (PHP & MySQL, all payment gateways, 0% commissions).\n2. Corporate Bilingual Websites (Arabic & English, fast hosting, SSL).\n3. Natural AI Employees (WhatsApp & Telegram 24/7).\n4. Smart Shipping & Courier Logistics Platforms.\n5. Custom Mobile Apps & POS Systems.\n\nHow can I help you today? You can contact Sales (+201205798302), Eng. Mostafa (Lead Dev: +201107787049), or Eng. Ammar (Mgmt: +201060054236)! 🚀`;
     }
 
-    return `أهلاً بحضرتك يا فندم في شركة WebStack للحلول البرمجية! 👋\nأنا أحمد، مساعدك الذكي:\n\nفي WebStack نؤمن بأن: "كل عميل له نظامه الخاص":\n1. المتاجر الإلكترونية المخصصة: برمجة من الصفر بلغة PHP وقواعد بيانات MySQL بدون قوالب جاهزة و0% عمولات على مبيعاتك.\n2. المواقع الإلكترونية للشركات: تصميم احترافي باللغتين العربية والإنجليزية مع سرعة عالية واستضافة سحابية مؤمنة.\n3. موظفو الذكاء الاصطناعي: ردود طبيعية على مدار الساعة وإرسال ملفات وكتالوجات وعروض أسعار PDF مع تحويل للموظف البشري.\n4. سيستمات الشحن واللوجستيات: إصدار بوالص الشحن، تتبع المناديب، وتسوية تحصيل الـ COD.\n5. تطبيقات الموبايل وأنظمة الكاشير POS وإدارة الشركات.\n\nأي هذه الحلول ترغب في الاستفسار عنها؟ ويمكنك دائماً التواصل مباشرة مع قسم المبيعات (+201205798302)، أو م/ مصطفى (المبرمج الرئيسي: +201107787049)، أو م/ عمار (الإدارة: +201555668194) لاستلام عرض سعر مخصص! 🚀`;
+    return `أهلاً بحضرتك يا فندم في شركة WebStack للحلول البرمجية! 👋\nأنا أحمد، مساعدك الذكي:\n\nفي WebStack نؤمن بأن: "كل عميل له نظامه الخاص":\n1. المتاجر الإلكترونية المخصصة: برمجة من الصفر بلغة PHP وقواعد بيانات MySQL بدون قوالب جاهزة و0% عمولات على مبيعاتك.\n2. المواقع الإلكترونية للشركات: تصميم احترافي باللغتين العربية والإنجليزية مع سرعة عالية واستضافة سحابية مؤمنة.\n3. موظفو الذكاء الاصطناعي: ردود طبيعية على مدار الساعة وإرسال ملفات وكتالوجات وعروض أسعار PDF مع تحويل للموظف البشري.\n4. سيستمات الشحن واللوجستيات: إصدار بوالص الشحن، تتبع المناديب، وتسوية تحصيل الـ COD.\n5. تطبيقات الموبايل وأنظمة الكاشير POS وإدارة الشركات.\n\nأي هذه الحلول ترغب في الاستفسار عنها؟ ويمكنك دائماً التواصل مباشرة مع قسم المبيعات (+201205798302)، أو م/ مصطفى (المبرمج الرئيسي: +201107787049)، أو م/ عمار (الإدارة: +201060054236) لاستلام عرض سعر مخصص! 🚀`;
   };
 
   const sendMessage = async (textToSend?: string) => {
@@ -510,11 +510,11 @@ You can click any showcase card on our homepage to test the live platform direct
                 </a>
                 <span className="text-slate-600">·</span>
                 <a
-                  href="https://wa.me/201555668194"
+                  href="https://wa.me/201060054236"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-emerald-400 hover:underline flex items-center gap-0.5"
-                  title="م/ عمار (الإدارة): 01555668194"
+                  title="م/ عمار (الإدارة): 01060054236"
                 >
                   <span>{lang === 'ar' ? 'م/ عمار (إدارة)' : 'Eng. Ammar'}</span>
                 </a>

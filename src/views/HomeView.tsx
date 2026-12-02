@@ -1097,7 +1097,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ lang, onSelectProject, onNav
                     className="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md hover:scale-[1.02] transition-transform"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    <span>{isAr ? 'واتساب: 01555668194' : 'WhatsApp: 01555668194'}</span>
+                    <span>{isAr ? 'واتساب: 01060054236' : 'WhatsApp: 01060054236'}</span>
                   </a>
                   <a
                     href={TEAM_CONTACTS.engAmmar.telUrl}

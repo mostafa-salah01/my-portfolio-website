@@ -312,7 +312,7 @@ export const Header: React.FC<HeaderProps> = ({ lang, onToggleLang, activeTab, o
                 className="text-emerald-400 font-mono font-bold flex items-center gap-1 hover:underline"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                <span dir="ltr">01555668194</span>
+                <span dir="ltr">01060054236</span>
               </a>
             </div>
 

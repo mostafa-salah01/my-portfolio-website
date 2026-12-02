@@ -1170,10 +1170,10 @@ export const TEAM_CONTACTS = {
     titleEn: 'Executive Management & Operations',
     roleAr: 'إدارة العمليات والتعاقدات والاتفاقيات وشؤون العملاء',
     roleEn: 'Operations, Contracts, Client Care & Executive Affairs',
-    phone: '01555668194',
-    phoneIntl: '+20 155 566 8194',
-    whatsappUrl: 'https://wa.me/201555668194?text=' + encodeURIComponent('مرحباً م/ عمار، أود التواصل مع الإدارة بخصوص التعاقد والاتفاقيات.'),
-    telUrl: 'tel:+201555668194'
+    phone: '01060054236',
+    phoneIntl: '+20 106 005 4236',
+    whatsappUrl: 'https://wa.me/201060054236?text=' + encodeURIComponent('مرحباً م/ عمار، أود التواصل مع الإدارة بخصوص التعاقد والاتفاقيات.'),
+    telUrl: 'tel:+201060054236'
   },
   // Backward compatibility alias
   management: {
@@ -1183,10 +1183,10 @@ export const TEAM_CONTACTS = {
     titleEn: 'Executive Management & Operations',
     roleAr: 'إدارة العمليات والتعاقدات والاتفاقيات وشؤون العملاء',
     roleEn: 'Operations, Contracts, Client Care & Executive Affairs',
-    phone: '01555668194',
-    phoneIntl: '+20 155 566 8194',
-    whatsappUrl: 'https://wa.me/201555668194?text=' + encodeURIComponent('مرحباً م/ عمار، أود التواصل مع الإدارة بخصوص التعاقد والاتفاقيات.'),
-    telUrl: 'tel:+201555668194'
+    phone: '01060054236',
+    phoneIntl: '+20 106 005 4236',
+    whatsappUrl: 'https://wa.me/201060054236?text=' + encodeURIComponent('مرحباً م/ عمار، أود التواصل مع الإدارة بخصوص التعاقد والاتفاقيات.'),
+    telUrl: 'tel:+201060054236'
   }
 };
 

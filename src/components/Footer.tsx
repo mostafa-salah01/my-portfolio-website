@@ -239,7 +239,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
                   title={isAr ? 'واتساب م/ عمار' : 'WhatsApp Eng. Ammar'}
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
-                  <span dir="ltr">01555668194</span>
+                  <span dir="ltr">01060054236</span>
                 </a>
                 <a
                   href={TEAM_CONTACTS.engAmmar.telUrl}

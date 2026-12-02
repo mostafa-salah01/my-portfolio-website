@@ -77,7 +77,7 @@ const CUSTOMER_SERVICE_SYSTEM_PROMPT = `أنت "أحمد"، مساعد ذكي و
 2. م/ مصطفى (المبرمج ومهندس البرمجيات الرئيسي): +201107787049 (أو 01107787049)
    - بالإنجليزية: Eng. Mostafa — Lead Software Engineer & Developer
    - مخصص للاستشارات الهندسية والبرمجية والمعمارية وتفاصيل الكود وقواعد البيانات.
-3. م/ عمار (الإدارة): +201555668194 (أو 01555668194)
+3. م/ عمار (الإدارة): +201060054236 (أو 01060054236)
    - بالإنجليزية: Eng. Ammar — Executive Management & Operations
    - مخصص لشؤون الإدارة، التعاقدات الرسمية، الاتفاقيات، ومتابعة شؤون العملاء.`;
 
@@ -177,7 +177,7 @@ At WebStack, "Every client has their own dedicated system" — custom-built from
 4. Smart Shipping & Courier Management Platforms.
 5. Mobile Apps & Business ERP Systems.
 
-How can I help you today? Contact Sales (+201205798302), Eng. Mostafa (Lead Dev: +201107787049), or Eng. Ammar (Management: +201555668194)! 🚀`;
+How can I help you today? Contact Sales (+201205798302), Eng. Mostafa (Lead Dev: +201107787049), or Eng. Ammar (Management: +201060054236)! 🚀`;
   }
 
   return `أهلاً بحضرتك يا فندم في شركة WebStack للحلول البرمجية! 👋
